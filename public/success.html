@@ -1,0 +1,37 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paiement confirmé — O'Naan Pizza</title><style>
+:root{--ink:#171714;--paper:#f7f1e8;--orange:#ef5b20;--line:#e5d9ca}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+.wrap{width:min(760px,calc(100% - 30px));margin:7vh auto}.card{background:#fffaf3;border:1px solid var(--line);border-radius:28px;padding:38px;box-shadow:0 22px 70px rgba(0,0,0,.12)}
+.logo{font-size:23px;font-weight:950}.tag{color:var(--orange);font-weight:900;letter-spacing:.11em;font-size:12px}.icon{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font-size:39px;margin:22px 0}
+h1{font-family:Georgia,serif;font-size:52px;line-height:1;margin:10px 0 17px}p{color:#706a62;line-height:1.7}.btn{display:inline-flex;border:0;border-radius:999px;padding:14px 20px;background:var(--orange);color:white;font-weight:900;text-decoration:none}
+.status{background:#f1e7da;border-radius:17px;padding:16px;margin:20px 0;font-size:13px}.muted{font-size:11px;color:#8f887f}.spinner{width:24px;height:24px;border:3px solid #ddd;border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}
+</style></head>
+<body><main class="wrap"><section class="card">
+<div class="logo">🍕 O’Naan Pizza</div>
+<div class="icon" style="background:#e2f6e7;color:#15933a">✓</div>
+<div class="tag">RETOUR DE STRIPE</div><h1>Paiement reçu.</h1>
+<p id="message">Nous vérifions la confirmation Stripe et la transmission de votre commande au restaurant.</p>
+<div class="status" id="status"><span class="spinner"></span> Vérification en cours…</div>
+<a class="btn" href="/">Retour au site</a>
+<p class="muted">Le webhook Stripe reste la source officielle : la commande n’est préparée qu’après confirmation du paiement.</p>
+</section></main>
+<script>
+const id=new URLSearchParams(location.search).get('session_id');
+const status=document.getElementById('status');
+const message=document.getElementById('message');
+async function check(attempt=0){
+ if(!id){status.textContent='Identifiant Stripe manquant.';return}
+ try{
+  const r=await fetch('/api/session-status?session_id='+encodeURIComponent(id));
+  const data=await r.json();
+  if(data.paid){
+   status.innerHTML='<b>Commande '+(data.orderNumber||'confirmée')+'</b><br>Paiement validé · notification restaurant déclenchée'+(data.printed?' · ticket imprimé':'');
+   message.textContent='Merci ! Votre commande a été transmise à O’Naan Pizza.';
+   return;
+  }
+ }catch(e){console.error(e)}
+ if(attempt<10)setTimeout(()=>check(attempt+1),1800);
+ else status.textContent='Paiement reçu. La confirmation du restaurant peut prendre quelques instants.';
+}
+check();
+</script></body></html>

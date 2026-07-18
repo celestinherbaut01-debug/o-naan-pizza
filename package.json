@@ -1,0 +1,23 @@
+{
+  "name": "onaan-pizza-ordering",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site de commande O'Naan Pizza avec Stripe, Netlify Blobs et PrintNode.",
+  "engines": {
+    "node": ">=20.12.2"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "check": "node scripts/check-project.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "10.7.9",
+    "@netlify/functions": "5.3.0",
+    "pdfkit": "0.19.1",
+    "stripe": "22.3.2"
+  },
+  "devDependencies": {
+    "netlify-cli": "26.2.0"
+  }
+}

@@ -1,0 +1,21 @@
+O'NAAN PIZZA — PROJET COMPLET
+
+1. Pour regarder le design immédiatement :
+   double-clique sur APERCU-LOCAL-DOUBLE-CLIC.html
+
+2. Pour le vrai site avec paiement :
+   envoie TOUT ce dossier sur GitHub, puis relie le dépôt à Netlify.
+
+3. Ne mets jamais les clés Stripe dans le HTML ou GitHub.
+   Elles vont dans Netlify > Project configuration > Environment variables.
+
+4. Le tableau du restaurant sera :
+   https://votre-domaine.fr/admin/
+   ou https://votre-domaine.fr/commandes
+
+5. Les étapes exactes sont dans :
+   README.md
+   INSTALLATION-DEMAIN.md
+   STRIPE-CONFIGURATION.md
+   IMPRESSION-PRINTNODE.md
+   CHECKLIST-LANCEMENT.md
